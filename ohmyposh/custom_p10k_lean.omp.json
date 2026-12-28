@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "palette": {
+    "bright": "#e6e1e3",
+    "medium-bright": "#3a393a",
+    "git-bg": "#e4bcc8",
+    "git-fg": "#432932",
+    "medium": "#948f96",
+    "medium-dim": "#2b292b",
+    "dim-bg": "#1c1b1d",
+    "darker-bg": "#141315",
+    "dark-bg": "#141315",
+    "segment-bg": "#20182c",
+    "os-bg": "#20182c",
+    "root-bg": "#93000a",
+    "path-bg": "#cec1dc",
+    "error-fg": "#ffb4ab"
+  },
+  "transient_prompt": {
+    "template": " ",
+    "newline": true
+  },
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "template": "<p:bright>╭─</>",
+          "foreground": "p:bright"
+        },
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "",
+          "template": " {{ .Icon }} ",
+          "foreground": "p:medium",
+          "background": "p:os-bg"
+        },
+        {
+          "background": "p:root-bg",
+          "foreground": "p:bright",
+          "style": "diamond",
+          "template": "<parentBackground></>  ",
+          "type": "root"
+        },
+        {
+          "background": "p:path-bg",
+          "foreground": "p:medium-bright",
+          "trailing_diamond": "",
+          "template": "<parentBackground></> 󰉖 {{ path .Path .Location }} ",
+          "type": "path",
+          "style": "diamond"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "git",
+          "style": "diamond",
+          "background": "p:path-bg",
+          "foreground": "p:git-fg",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "template": " {{ .HEAD }} ",
+          "options": {
+            "branch_icon": "",
+            "fetch_status": false,
+            "fetch_upstream_icon": false,
+            "branch_template": "{{ trunc 25 .Branch }}"
+          }
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "p:bright",
+          "style": "plain",
+          "template": "{{ if eq .Code 0 }}╰─λ{{ else }}╰─{{ end }}",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 4,
+  "patch_pwsh_bleed": true,
+  "final_space": true
+}
