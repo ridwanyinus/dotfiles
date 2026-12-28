@@ -2,25 +2,20 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-link() {  # link <path in repo> <target>
-  local src=$PWD/$1
-  [[ $2 -ef $src ]] && return 0
-  mkdir -p "$(dirname "$2")"
-  if [[ -L $2 && ! -e $2 ]]; then
-    rm "$2"                          # broken old link
-  elif [[ -e $2 || -L $2 ]]; then
-    mv "$2" "$2.bak.$(date +%s)"
-  fi
-  ln -s "$src" "$2"
-  echo "linked $2"
+link() { # link <path in repo> <target>
+	local src=$PWD/$1
+	[[ $2 -ef $src ]] && return 0
+	mkdir -p "$(dirname "$2")"
+	if [[ -L $2 && ! -e $2 ]]; then
+		rm "$2" # broken old link
+	elif [[ -e $2 || -L $2 ]]; then
+		mv "$2" "$2.bak.$(date +%s)"
+	fi
+	ln -s "$src" "$2"
+	echo "linked $2"
 }
 
-link bashrc/.bash_profile "$HOME"/.bash_profile
-link bashrc/.bashrc "$HOME"/.bashrc
-link fastfetch "$HOME"/.config/fastfetch
 link fish "$HOME"/.config/fish
-link foot "$HOME"/.config/foot
-link fooyin "$HOME"/.config/fooyin
 link git/.gitconfig "$HOME"/.gitconfig
 link git/.gitconfig-secondary "$HOME"/.gitconfig-secondary
 link kitty "$HOME"/.config/kitty
@@ -30,7 +25,6 @@ link niri "$HOME"/.config/niri
 link noctalia "$HOME"/.config/noctalia
 link nvim "$HOME"/.config/nvim
 link nvim/.stylua.toml "$HOME"/.stylua.toml
-link ohmyposh "$HOME"/.config/ohmyposh
 link rmpc "$HOME"/.config/rmpc
 link scripts/bin/figlet.sh "$HOME"/.local/bin/figlet.sh
 link scripts/bin/fzf-preview.sh "$HOME"/.local/bin/fzf-preview.sh
@@ -50,6 +44,5 @@ link scripts/bin/.ruff_cache/0.15.7/6928216545103866721 "$HOME"/.local/bin/.ruff
 link scripts/bin/.ruff_cache/CACHEDIR.TAG "$HOME"/.local/bin/.ruff_cache/CACHEDIR.TAG
 link scripts/bin/.ruff_cache/.gitignore "$HOME"/.local/bin/.ruff_cache/.gitignore
 link tmux "$HOME"/.config/tmux
-link VSCodium "$HOME"/.config/VSCodium
 link yazi "$HOME"/.config/yazi
 link zed "$HOME"/.config/zed
