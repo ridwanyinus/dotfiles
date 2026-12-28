@@ -23,7 +23,7 @@ return {
       preview = {
          border = "border",
          wrap = "nowrap",
-         scrollbar = "false",
+         scrollbar = false,
          layout = "horizontal",
          horizontal = "right:50%",
       },
@@ -31,7 +31,7 @@ return {
    actions = {
       files = {
          true,
-         ["default"] = function(selected, opts)
+         ["enter"] = function(selected, opts)
             -- Find a non-NvimTree window in the CURRENT TAB only
             for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
                local buf = vim.api.nvim_win_get_buf(win)
@@ -50,14 +50,14 @@ return {
    fzf_opts = {
       ["--layout"] = "reverse",
       ["--info"] = "inline-right",
-      ["--no-info"] = true,
+      -- ["--no-info"] = true,
       ["--border"] = "none",
       ["--no-separator"] = true,
       ["--no-scrollbar"] = true,
    },
    fzf_tmux_opts = { ["-p"] = "80%,80%", ["--margin"] = "0,0" },
    keymap = {
-      buitin = {
+      builtin = {
          true,
          ["<F1>"] = "toggle-help",
          ["<F2>"] = "toggle-fullscreen",

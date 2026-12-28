@@ -1,58 +1,32 @@
 return {
    reload_on_bufenter = true,
    sync_root_with_cwd = true,
-   respect_buf_cwd = false,
-   auto_reload_on_write = true,
-   hijack_directories = {
-      enable = false,
-      auto_open = true,
-   },
+   hijack_directories = { enable = false },
    actions = {
       open_file = {
-         quit_on_open = false,
          resize_window = false,
-         window_picker = {
-            enable = false,
-         },
+         window_picker = { enable = false },
       },
    },
-   update_focused_file = {
-      enable = true,
-      update_root = false,
-   },
-   git = {
-      ignore = false,
-   },
+   update_focused_file = { enable = true },
+   filters = { git_ignored = false },
    view = {
       signcolumn = "no",
       centralize_selection = true,
-      adaptive_size = true,
-      side = "right",
-      preserve_window_proportions = true,
-      width = 25,
       float = {
          enable = true,
          quit_on_focus_loss = false,
          open_win_config = function()
-            local screen_height = vim.o.lines - 4
-
             return {
-               row = 0,
-               width = 25,
-               border = "rounded",
                relative = "editor",
+               border = "rounded",
+               row = 0,
                col = vim.o.columns,
-               height = screen_height,
+               width = 25,
+               height = vim.o.lines - 4,
             }
          end,
       },
    },
-   renderer = {
-      highlight_git = true,
-      icons = {
-         show = {
-            git = true,
-         },
-      },
-   },
+   renderer = { highlight_git = "name", root_folder_label = false, indent_markers = { enable = true } },
 }

@@ -1,102 +1,59 @@
-require "custom.commands"
-
-vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
+vim.loader.enable()
+vim.g.base46_cache = vim.fn.stdpath("data") .. "/base46_cache/"
+-- Set <space> as the leader key
+-- See `:h mapleader`
+-- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
 vim.g.mapleader = " "
-vim.api.nvim_set_hl(0, "DiagnosticUnderlineHint", { undercurl = true, sp = "#666666" })
 
--- bootstrap lazy and all plugins
-local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
+-- disable netrw at the very start of your init.lua
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 
-if not vim.uv.fs_stat(lazypath) then
-   local repo = "https://github.com/folke/lazy.nvim.git"
-   vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
-end
+-- Bootstrap plugins installed via vim.pack
+-- See `:h vim.pack`, `:h nvim-pack`
+-- These run before configuration files so plugins are available downstream.
+vim.cmd("packadd! cfilter")
+vim.cmd("packadd! matchit")
+vim.cmd("packadd! nohlsearch")
 
-vim.opt.rtp:prepend(lazypath)
-
-local lazy_config = require "configs.lazy"
-
--- load plugins
-require("lazy").setup({
-   {
-      "NvChad/NvChad",
-      lazy = false,
-      branch = "v2.5",
-      import = "nvchad.plugins",
-   },
-
-   { import = "plugins" },
-}, lazy_config)
-
--- load theme
-dofile(vim.g.base46_cache .. "defaults")
-dofile(vim.g.base46_cache .. "statusline")
-
-require "options"
--- require "autocmd"
-
-vim.schedule(function()
-   require "mappings"
-end)
-
-os.execute "python ~/.config/nvim/pywal/chadwal.py &> /dev/null &"
-
-local autocmd = vim.api.nvim_create_autocmd
-
-autocmd("Signal", {
-   pattern = "SIGUSR1",
-   callback = function()
-      require("nvchad.utils").reload()
-   end,
+vim.pack.add({
+   "https://github.com/neovim/nvim-lspconfig",
+   "https://github.com/stevearc/quicker.nvim",
+   "https://github.com/lewis6991/gitsigns.nvim",
+   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+   "https://github.com/MunifTanjim/nui.nvim",
+   "https://github.com/m4xshen/hardtime.nvim",
+   "https://github.com/stevearc/conform.nvim",
+   "https://github.com/nvim-lua/plenary.nvim",
+   "https://github.com/nvim-tree/nvim-web-devicons",
+   "https://github.com/nvchad/volt",
+   "https://github.com/nvchad/base46",
+   "https://github.com/nvchad/ui",
+   "https://github.com/sammaji/markdown-preview.nvim",
+   "https://github.com/rafamadriz/friendly-snippets", -- optional
+   "https://github.com/saghen/blink.lib",
+   "https://github.com/saghen/blink.cmp",
+   "https://github.com/mason-org/mason.nvim",
+   "https://github.com/windwp/nvim-ts-autotag",
+   "https://github.com/tpope/vim-obsession",
+   "https://github.com/nvim-mini/mini.pairs",
+   "https://github.com/nvim-mini/mini.surround",
+   "https://github.com/abecodes/tabout.nvim",
 })
 
--- vim.cmd "runtime macros/matchit.vim"
-vim.cmd "packadd! matchit"
+-- UI2
+require("vim._core.ui2").enable({})
 
--- Experimental UI2: floating cmdline and messages
-require("vim._core.ui2").enable {
-   enable = true,
-   msg = {
-      targets = {
-         [""] = "msg",
-         empty = "cmd",
-         bufwrite = "msg",
-         confirm = "cmd",
-         emsg = "pager",
-         echo = "msg",
-         echomsg = "msg",
-         echoerr = "pager",
-         completion = "cmd",
-         list_cmd = "pager",
-         lua_error = "pager",
-         lua_print = "msg",
-         progress = "pager",
-         rpc_error = "pager",
-         quickfix = "msg",
-         search_cmd = "cmd",
-         search_count = "cmd",
-         shell_cmd = "pager",
-         shell_err = "pager",
-         shell_out = "pager",
-         shell_ret = "msg",
-         undo = "msg",
-         verbose = "pager",
-         wildlist = "cmd",
-         wmsg = "msg",
-         typed_cmd = "cmd",
-      },
-      cmd = {
-         height = 0.5,
-      },
-      dialog = {
-         height = 0.5,
-      },
-      msg = {
-         height = 0.3,
-         timeout = 3000,
-      },
-      pager = {
-         height = 0.5,
-      },
-   },
-}
+-- generate the highlight cache on first run
+if not vim.uv.fs_stat(vim.g.base46_cache) then
+   require("base46").load_all_highlights()
+end
+
+for _, file in ipairs(vim.fn.readdir(vim.g.base46_cache)) do
+   dofile(vim.g.base46_cache .. file)
+end
+
+require("nvchad")
+require("options")
+-- require("autocmds")
+require("keymaps")

@@ -7,7 +7,29 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-	"message_editor": {
+	"markdown_preview": {
+  "open_markdown_files_in_preview": false
+ },
+ "telemetry": {
+  "diagnostics": false,
+  "metrics": false,
+  "anthropic_retention": false
+ },
+ "outline_panel": {
+  "dock": "left"
+ },
+ "collaboration_panel": {
+  "dock": "left"
+ },
+ "agent": {
+  "dock": "right",
+  "favorite_models": [],
+  "model_parameters": []
+ },
+ "git_panel": {
+  "dock": "left"
+ },
+ "message_editor": {
   "auto_replace_emoji_shortcode": false
  },
  "colorize_brackets": true,
@@ -17,7 +39,7 @@
 	"ui_font_family": ".ZedSans",
 	"ui_font_weight": 400.0,
 	"buffer_font_family": "VictorMono Nerd Font Mono",
-	"auto_indent": false,
+	"auto_indent": "none",
 	"auto_indent_on_paste": false,
 	"current_line_highlight": "gutter",
 	"tab_size": 4,
@@ -38,7 +60,7 @@
 		"quick_actions": false,
 		"selections_menu": true,
 		"agent_review": false,
-		"code_actions": false
+		"code_actions": true
 	},
 
 	"status_bar": {
@@ -49,7 +71,8 @@
 	},
 
 	"title_bar": {
-		"show_project_items": false, // use ctrl-alt-0 to access recent project
+		"button_layout": "platform_default",
+  "show_project_items": false, // use ctrl-alt-0 to access recent project
 		"show_onboarding_banner": false,
 		"show_sign_in": false,
 		"show_menus": false,

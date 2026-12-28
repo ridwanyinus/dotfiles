@@ -1,7 +1,7 @@
 local M = {}
 
 M.fzf_focus_nvimtree = function()
-   require("fzf-lua").files {
+   require("fzf-lua").files({
       cmd = "fd --type d --exclude node_modules --exclude .next --exclude .git",
       previewer = false,
       winopts = {
@@ -12,18 +12,18 @@ M.fzf_focus_nvimtree = function()
          ["default"] = function(selected)
             if selected and selected[1] then
                local path = require("fzf-lua").path.entry_to_file(selected[1]).path
-               local api = require "nvim-tree.api"
+               local api = require("nvim-tree.api")
                api.tree.open()
                api.tree.find_file(path)
             end
          end,
       },
-   }
+   })
 end
 
 M.nav_dir_files = function(count)
-   local curfile = vim.fn.expand "%:p"
-   local curdir = vim.fn.expand "%:p:h"
+   local curfile = vim.fn.expand("%:p")
+   local curdir = vim.fn.expand("%:p:h")
    -- Get all files in current directory (excluding folders)
    local files = vim.fn.glob(curdir .. "/*", false, true)
    local filtered = {}

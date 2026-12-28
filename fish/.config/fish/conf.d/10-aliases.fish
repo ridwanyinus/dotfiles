@@ -5,7 +5,7 @@
 # General
 alias c='clear'
 alias ff='fastfetch'
-alias ls='eza -a --icons=always'
+# alias ls='eza -a --icons=always'
 alias ll='eza -al --icons=always'
 alias lt='eza -a --tree --level=2 --long --icons --git'
 alias md='mkdir -p'
@@ -57,6 +57,7 @@ abbr -a x exit
 abbr -a nd 'npm run dev'
 abbr -a open 'dolphin .'
 abbr -a chx 'chmod +x'
+abbr -a screen-mirror uxplay -async -p 7000 
 abbr -a folders 'du -h --max-depth=1' # Folder sizes one level deep
 
 # tmux

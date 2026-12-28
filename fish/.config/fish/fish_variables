@@ -1,14 +1,14 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
 SETUVAR --export CONTEXT7_API_KEY:ctx7sk\x2d8d3519ff\x2deb27\x2d45d7\x2d9d8c\x2d41daf9258fa7
-SETUVAR --export EDITOR:nvim
+SETUVAR --export EDITOR:vscodium
 SETUVAR --export FZF_COLORS:\x2d\x2dcolor\x3dbg\x2b\x3a\x23373a38\x2cbg\x3a\x23111413\x2cspinner\x3a\x23c7c1f0\x2chl\x3a\x239dd2bd\x2cfg\x3a\x23e1e3e0\x2cheader\x3a\x239dd2bd\x2cinfo\x3a\x23c7c1f0\x2cpointer\x3a\x23e1e3e0\x2cmarker\x3a\x23ffb4ab\x2cfg\x2b\x3a\x23e1e3e0\x2cprompt\x3a\x239dd2bd\x2chl\x2b\x3a\x239dd2bd\x2cselected\x2dbg\x3a\x23373a38
 SETUVAR --export FZF_DEFAULT_COMMAND:fd\x20\x2dH\x20\x2dE\x20\x2d\x2dstrip\x2dcwd\x2dprefix\x20\x27\x2egit\x27
 SETUVAR --export FZF_DEFAULT_OPTS:\x2d\x2dstyle\x3dfull\x20\x2d\x2dinfo\x3dhidden\x20\x2d\x2dansi\x20\x2d\x2dpointer\x3d\U0001f449\x20\x2d\x2dgutter\x3d\x22\x20\x22\x20\x2d\x2dcolor\x3dcurrent\x2dbg\x3a\x2d1\x20\x2d\x2dcolor\x3dcurrent\x2dfg\x3ablue\x20\x2d\x2dcolor\x3dgutter\x3a\x2d1\x20\x2d\x2dcolor\x3dheader\x2dbg\x3a\x2d1\x20\x2d\x2dcolor\x3dheader\x2dborder\x3acyan\x20\x2d\x2dcolor\x3dhl\x2b\x3ayellow\x20\x2d\x2dcolor\x3dhl\x3ayellow\x20\x2d\x2dcolor\x3dinput\x2dborder\x3ayellow\x20\x2d\x2dcolor\x3dlist\x2dborder\x3ablue\x20\x2d\x2dcolor\x3dpointer\x3ablue\x20\x2d\x2dcolor\x3dpreview\x2dborder\x3acyan\x20\x2d\x2dbind\x3d\x22ctrl\x2du\x3apreview\x2dhalf\x2dpage\x2dup\x2cctrl\x2dd\x3apreview\x2dhalf\x2dpage\x2ddown\x2cshift\x2dup\x3apreview\x2dpage\x2dup\x2cshift\x2ddown\x3apreview\x2dpage\x2ddown\x22\x20
 SETUVAR --export GNOME_KEYRING_CONTROL:/run/user/1000/keyring
 SETUVAR --export LANG:en_US\x2eUTF\x2d8
 SETUVAR --export MANGA_TUI_DATA_DIR:/home/ridwan/Documents/manga/
-SETUVAR --export NVIDIA_API_KEY:nvapi\x2d\x2ddtxgUciZXnEvrKDtZa\x2dWzFNF4EDRDoYLIMlDZ6mnuU\x2dtyq_GcTHsGcZ_uetIHrF
+SETUVAR --export OMNIROUTE_API_KEY:sk\x2d45e35d6e510a4cbca109ccea069225ba
 SETUVAR --export SSH_AUTH_SOCK:/run/user/1000/keyring/ssh
 SETUVAR __fish_initialized:4300
 SETUVAR _fisher_jorgebucaran_2F_fisher_files:\x7e/\x2econfig/fish/functions/fisher\x2efish\x1e\x7e/\x2econfig/fish/completions/fisher\x2efish
@@ -49,6 +49,7 @@ SETUVAR pure_color_mute:brblack
 SETUVAR pure_color_nixdevshell_prefix:pure_color_info
 SETUVAR pure_color_nixdevshell_symbol:pure_color_mute
 SETUVAR pure_color_normal:normal
+SETUVAR pure_color_prefix_private_prompt:pure_color_danger
 SETUVAR pure_color_prefix_root_prompt:pure_color_danger
 SETUVAR pure_color_primary:blue
 SETUVAR pure_color_prompt_on_error:pure_color_danger
@@ -74,6 +75,7 @@ SETUVAR pure_shorten_window_title_current_directory_length:0
 SETUVAR pure_show_exit_status:false
 SETUVAR pure_show_jobs:false
 SETUVAR pure_show_numbered_git_indicator:false
+SETUVAR pure_show_prefix_private_prompt:false
 SETUVAR pure_show_prefix_root_prompt:false
 SETUVAR pure_show_subsecond_command_duration:false
 SETUVAR pure_show_system_time:false
@@ -87,12 +89,14 @@ SETUVAR pure_symbol_git_unpulled_commits:\u21e3
 SETUVAR pure_symbol_git_unpushed_commits:\u21e1
 SETUVAR pure_symbol_k8s_prefix:\u2638
 SETUVAR pure_symbol_nixdevshell_prefix:\u2744\ufe0f
+SETUVAR pure_symbol_prefix_private_prompt:\x21
 SETUVAR pure_symbol_prefix_root_prompt:\x23
 SETUVAR pure_symbol_prompt:\u276f
 SETUVAR pure_symbol_reverse_prompt:\u276e
 SETUVAR pure_symbol_ssh_prefix:
 SETUVAR pure_symbol_title_bar_separator:\x2d
 SETUVAR pure_symbol_virtualenv_prefix:
+SETUVAR pure_system_time_format:\x2b\x25T
 SETUVAR pure_threshold_command_duration:5
 SETUVAR pure_truncate_prompt_current_directory_keeps:\x2d1
 SETUVAR pure_truncate_window_title_current_directory_keeps:\x2d1

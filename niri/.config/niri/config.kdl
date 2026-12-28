@@ -11,3 +11,4 @@ include "./debug.kdl"
 include "./binds.kdl"
 include "./noctalia.kdl"
 
+spawn-at-startup "noctalia"

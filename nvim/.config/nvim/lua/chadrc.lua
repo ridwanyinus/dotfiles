@@ -1,13 +1,13 @@
--- This file neiiiieds to have same structure as nvconfig.lua
+-- This file needs to have same structure as nvconfig.lua
 -- https://github.com/NvChad/ui/blob/v3.0/lua/nvconfig.lua
 -- Please read that file to know all available options :(
-local stl_utils = require "nvchad.stl.utils"
+local stl_utils = require("nvchad.stl.utils")
 
 local stbufnr = function()
    return vim.api.nvim_win_get_buf(vim.g.statusline_winid or 0)
 end
 
-local ascii = require "ascii"
+local ascii = require("ascii")
 
 local git_fn = function()
    if
@@ -26,8 +26,8 @@ end
 
 local M = {}
 M.base46 = {
-   theme = "chadracula",
-   theme_toggle = { "monekai", "chadracula" },
+   theme = "monekai",
+   theme_toggle = { "monekai", "monakai" },
    transparency = true,
    hl_override = {
       Comment = { italic = true, fg = "#7a8194" },
@@ -46,7 +46,7 @@ M.nvdash = {
    header = ascii.miyamoto_musashi,
 
    buttons = {
-      { txt = "  Find File", keys = "f", cmd = "FzfLua files" },
+      { txt = "  Find File", keys = "f", cmd = "FzfLua files" },
       { txt = "  Find Directories", keys = "d", cmd = "lua require('custom.utils').fzf_focus_nvimtree()" },
       { txt = "  Recent Files", keys = "o", cmd = "FzfLua oldfiles" },
 
@@ -54,9 +54,7 @@ M.nvdash = {
 
       {
          txt = function()
-            local stats = require("lazy").stats()
-            local ms = math.floor(stats.startuptime) .. " ms"
-            return "  Loaded " .. stats.loaded .. "/" .. stats.count .. " plugins in " .. ms
+            return "  " .. #vim.pack.get() .. " plugins installed"
          end,
          hl = "NvDashFooter",
          no_gap = true,
@@ -75,7 +73,7 @@ M.ui = {
    statusline = {
       separator_style = "block",
       theme = "minimal",
-      order = { "mode", "cgit", "%=", "lsp_msg", "%=", "lsp", "cwd" },
+      order = { "mode", "file", "cgit", "%=", "lsp_msg", "%=", "lsp", "cwd" },
       modules = {
          mode = function()
             if not stl_utils.is_activewin() then
@@ -83,21 +81,19 @@ M.ui = {
             end
 
             local modes = stl_utils.modes
-            local m = vim.api.nvim_get_mode().mode
+            local raw_mode = vim.api.nvim_get_mode().mode
+            local mode_entry = modes[raw_mode] or modes[raw_mode:sub(1, 1)] or modes["n"]
 
-            local config = require("nvconfig").ui.statusline
-            local sep_style = config.separator_style
-            sep_style = (sep_style ~= "round" and sep_style ~= "block") and "block" or sep_style
+            local sep_style = require("nvconfig").ui.statusline.separator_style
+            if sep_style ~= "round" and sep_style ~= "block" then
+               sep_style = "block"
+            end
 
-            local sep_icons = stl_utils.separators
-            local separators = (type(sep_style) == "table" and sep_style) or sep_icons[sep_style]
+            local right_sep = stl_utils.separators[sep_style].right
+            local hl_text = "%#St_" .. mode_entry[2] .. "ModeText#"
+            local sep_r = "%#St_sep_r#" .. right_sep .. " %#ST_EmptySpace#"
 
-            local sep_r = "%#St_sep_r#" .. separators["right"] .. " %#ST_EmptySpace#"
-
-            local mode_name = modes[m][2]
-            local hl_text = "%#St_" .. mode_name .. "ModeText#"
-
-            return hl_text .. " " .. modes[m][1] .. sep_r
+            return hl_text .. " " .. mode_entry[1] .. sep_r
          end,
          cgit = function()
             return "%#St_gitIcons#" .. git_fn()

@@ -52,39 +52,37 @@ binds {
     // ========================================================================
     // NOCTALIA SHELL CORE
     // ========================================================================
-    Mod+Space {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"
-    }
-   Mod+A { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "plugin:assistant-panel" "toggle"; }
-    Mod+S {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "controlCenter" "toggle"
-    }
+ //   Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+//    Alt+Shift+Tab { spawn-sh "noctalia msg window-switcher hold reverse"; }
+    // Mod+A: assistant-panel was a v4 QML plugin; it has no v5 equivalent.
+     Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Comma {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "settings" "toggle"
+        spawn-sh "noctalia msg settings-toggle";
     }
     Mod+X {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "sessionMenu" "toggle"
+        spawn-sh "noctalia msg panel-toggle session"
     }
     Mod+L {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "lockScreen" "lock"
+        spawn-sh "noctalia msg session lock";
     }
     // ========================================================================
     // NOCTALIA UTILITIES
     // ========================================================================
     Mod+V {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "clipboard"
+        spawn-sh "noctalia msg panel-toggle clipboard"
     }
     Mod+Period {
-        spawn-sh "qs -c noctalia-shell ipc call launcher emoji"
+        spawn-sh "noctalia msg panel-toggle launcher /emo"
     }
     Ctrl+Alt+T {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "wallpaper" "toggle"
+        spawn-sh "noctalia msg panel-toggle wallpaper"
     }
     Mod+W {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "wallpaper" "toggle"
+        spawn-sh "noctalia msg panel-toggle wallpaper"
     }
     Mod+Shift+W {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "wallpaper" "random"
+        spawn-sh "noctalia msg wallpaper-random"
     }
     // ========================================================================
     // OVERVIEW
@@ -417,26 +415,20 @@ binds {
     // SCREENSHOTS
     // ========================================================================
     Print {
-        spawn-sh "set -e; grim -t ppm -g \"$(slurp -o -d -F monospace)\" - | satty --filename -"
+        spawn-sh "noctalia msg screenshot-region --annotate"
     }
     Ctrl+Print {
-        spawn-sh "set -e; grim -t ppm - | satty --filename -"
+        spawn-sh "noctalia msg screenshot-fullscreen --annotate all"
     }
     Alt+Print {
-        screenshot-window //write-to-disk=false
+        spawn-sh "noctalia msg screenshot-window --no-save-to-file --copy-to-clipboard"
     }
     // ========================================================================
     // MEDIA CONTROLS
     // ========================================================================
-    XF86AudioRaiseVolume {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "increase"
-    }
-    XF86AudioLowerVolume {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "decrease"
-    }
-    XF86AudioMute {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "volume" "muteOutput"
-    }
+    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
     XF86AudioPlay allow-when-locked=true {
         spawn-sh "playerctl play-pause"
     }
@@ -452,12 +444,8 @@ binds {
     // ========================================================================
     // BRIGHTNESS CONTROLS
     // ========================================================================
-    XF86MonBrightnessUp {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "increase"
-    }
-    XF86MonBrightnessDown {
-        spawn "qs" "-c" "noctalia-shell" "ipc" "call" "brightness" "decrease"
-    }
+   XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
     // ========================================================================
     // ACCESSIBILITY
     // ========================================================================
@@ -468,4 +456,3 @@ binds {
         spawn "swaylock"
     }
 }
-

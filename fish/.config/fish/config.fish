@@ -30,3 +30,7 @@ abbr -a !! --position anywhere --function last_history_item
 # Key bindings
 fish_default_key_bindings
 # fish_vi_key_bindings
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH

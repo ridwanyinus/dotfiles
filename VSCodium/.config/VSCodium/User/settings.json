@@ -287,7 +287,6 @@
    /** ------------ Window Settings ------------ **/
    "window.restoreFullscreen": true,
    "window.titleBarStyle": "native",
-   "window.menuBarVisibility": "toggle",
    "window.commandCenter": false,
    /** ------------ Custom CSS ------------ **/
    "custom-ui-style.external.imports": [

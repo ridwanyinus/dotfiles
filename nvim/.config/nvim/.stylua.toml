@@ -1,7 +1,16 @@
-column_width = 140
+# https://github.com/JohnnyMorganz/StyLua?tab=readme-ov-file#options
+
+syntax = "All"
+column_width = 120
 line_endings = "Unix"
 indent_type = "Spaces"
 indent_width = 3
 quote_style = "AutoPreferDouble"
-call_parentheses = "None"
-# collapse_simple_statement = "Always"
+call_parentheses = "Always" # none
+collapse_simple_statement = "Never" #always
+space_after_function_names = "Never"
+block_newline_gaps = "Never"
+
+[sort_requires]
+enabled = false
+

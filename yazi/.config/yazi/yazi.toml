@@ -6,8 +6,7 @@ open = [
 	{ run = "xdg-open %s", desc = "Open" },
 ]
 play = [
-  # { run = "mpv %s", orphan = true, for = "unix" },
-  { run = "xdg-open %s1", desc = "Play", for = "linux", orphan = true },
+  { run = 'mpv "$@"', desc = "Play in mpv", orphan = true, for = "unix" },
 ]
 edit = [
 	{ run = "$EDITOR %s", block = true, for = "unix" },
@@ -38,6 +37,7 @@ ott = [
 
 [open]
 prepend_rules = [
+  { mime = "video/*", use = "play" },
   { mime = "application/pdf",  use = "pdf" },
   { url = "*.zip", use = "extract" },   
   { url = "*.7z",  use = "extract" },

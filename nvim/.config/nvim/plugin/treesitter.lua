@@ -1,0 +1,11 @@
+-- Treesitter
+-- Configure syntax highlighting and indentation via nvim-treesitter.
+-- Install nvim-treesitter via packadd / lazy.nvim to use this fully.
+-- Example setup (requires nvim-treesitter):
+--   local ts = require('nvim-treesitter.configs')
+--   ts.setup({
+--     ensure_installed = { 'lua', 'vim', 'vimdoc', 'query', 'markdown', 'markdown_inline' },
+--     highlight = { enable = true },
+--     indent = { enable = true },
+--     incremental_selection = { enable = true },
+--   })
