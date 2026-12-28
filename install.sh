@@ -37,7 +37,7 @@ link scripts/bin/fzf-preview.sh "$HOME"/.local/bin/fzf-preview.sh
 link scripts/bin/shell "$HOME"/.local/bin/shell
 link scripts/bin/zen_sync.sh "$HOME"/.local/bin/zen_sync.sh
 link scripts/bin/update_theme "$HOME"/.local/bin/update_theme
-link scripts/bin/raise-cycle-or-spawn.sh "$HOME"/.local/bin/raise-cycle-or-spawn.sh
+link scripts/bin/raise-cycle-or-spawn.sh "$HOME"/.local/bin/raise-cycle-or-spawn
 link scripts/bin/generate-obsidian-theme.sh "$HOME"/.local/bin/generate-obsidian-theme.sh
 link scripts/bin/generate-pr-description.sh "$HOME"/.local/bin/generate-pr-description.sh
 link scripts/bin/build "$HOME"/.local/bin/build

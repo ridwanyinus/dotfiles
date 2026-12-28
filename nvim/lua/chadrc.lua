@@ -26,8 +26,8 @@ end
 
 local M = {}
 M.base46 = {
-   theme = "monekai",
-   theme_toggle = { "monekai", "monakai" },
+   theme = "doomchad",
+   theme_toggle = { "monekai", "doomchad" },
    transparency = true,
    hl_override = {
       Comment = { italic = true, fg = "#7a8194" },
